@@ -1,0 +1,29 @@
+
+1. Verify Docker and Docker Compose:
+       docker --version
+       docker compose version
+
+2. check for the validity of the compose file:
+        docker compose config
+
+3. Build and start Jenkins:
+       docker compose up --build -d
+
+4. Verify the container is running:
+       docker ps
+
+5. Get the initial admin password (wait 20-30s if not ready):
+       docker logs -f jenkins-ci
+
+
+1. Open http://localhost:8080
+
+2. Paste the initial admin password from step 5 and click
+   "Continue".
+   Result: Jenkins setup page loads (Install suggested plugins /
+   Create First Admin User).
+
+3. Stop container and delete image (cleanup):
+       docker compose down
+       docker images
+       docker image rm devops-program5-jenkins:latest
